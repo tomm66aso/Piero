@@ -28,7 +28,7 @@ const ANNOYANCES = [
   "Telefono fisso",
   "Naso rosso a Piero",
   "Mosca",
-  "Fest one \"Auguri\" (a chi?)",
+  "Festone \"Auguri\" (a chi?)",
   "Palloncino",
   "Freccia inutile",
   "Gruppo del calcetto",
