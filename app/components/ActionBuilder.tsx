@@ -4,6 +4,49 @@ import { useMemo, useState } from "react";
 
 type Action = { kind: "add" | "remove"; detail: string };
 
+const ANNOYANCES = [
+  "Clown",
+  "Trombetta",
+  "Piccione in testa",
+  "Jingle (solo audio)",
+  "OFFERTAAA!!! (di cosa?)",
+  "Zia alla finestra",
+  "\"Hai mangiato?\"",
+  "Orologio a cucù",
+  "Vicino col trapano",
+  "Fenicottero",
+  "Sirena",
+  "Pesce che si dimena",
+  "Nuvola in salotto",
+  "Palla da discoteca",
+  "Trenino",
+  "Gatto davanti a tutto",
+  "Gallina",
+  "Papera di gomma",
+  "Cactus ballerino",
+  "Metronomo",
+  "Telefono fisso",
+  "Naso rosso a Piero",
+  "Mosca",
+  "Fest one \"Auguri\" (a chi?)",
+  "Palloncino",
+  "Freccia inutile",
+  "Gruppo del calcetto",
+  "Cursore del mouse",
+  "Caricamento eterno",
+  "Banner dei cookie",
+  "Buongiornissimo",
+  "Conto alla rovescia per niente",
+  "Notizie inutili",
+  "Batteria all'1%",
+  "Sottotitoli sbagliati",
+  "Filigrana \"Versione di prova\"",
+  "Coriandoli",
+  "Bolle di sapone",
+  "Nano da giardino",
+  "Mano che saluta",
+];
+
 export default function ActionBuilder() {
   const [mode, setMode] = useState<"move" | "burst" | "custom">("move");
   const [actions, setActions] = useState<Action[]>([{ kind: "add", detail: "" }]);
@@ -27,7 +70,7 @@ export default function ActionBuilder() {
 
   const ready = useMemo(() => mode === "custom"
     ? proposal.trim().length >= 8 && identity.trim().length > 1 && authorization
-    : actions.length === count && actions.every(a => a.detail.trim().length >= 3), [mode, proposal, identity, authorization, actions, count]);
+    : actions.length === count && actions.every(a => a.detail.length > 0), [mode, proposal, identity, authorization, actions, count]);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -44,7 +87,7 @@ export default function ActionBuilder() {
       </div>
       <form onSubmit={submit}>
         {mode !== "custom" ? <>
-          <p className="order-hint">{mode === "burst" ? "Componi cinque azioni. Puoi mischiare aggiunte e rimozioni." : "Scegli se aggiungere un fastidio o rimuoverne uno attivo."}</p>
+          <p className="order-hint">{mode === "burst" ? "Componi cinque azioni usando il catalogo ufficiale. Puoi mischiare aggiunte e rimozioni." : "Scegli uno dei 40 fastidi ufficiali da aggiungere, oppure un fastidio attivo da rimuovere."}</p>
           {actions.map((action, index) => <div className="action-row" key={index}>
             <div className="action-number">{String(index + 1).padStart(2, "0")}</div>
             <div className="action-fields">
@@ -53,11 +96,18 @@ export default function ActionBuilder() {
                 <option value="add">Aggiungi un fastidio</option>
                 <option value="remove">Rimuovi un fastidio attivo</option>
               </select>
-              <label>{action.kind === "add" ? "Descrivi il fastidio da aggiungere" : "Quale fastidio vuoi rimuovere?"}</label>
-              {action.kind === "add"
-                ? <input value={action.detail} onChange={e => updateAction(index, { detail: e.target.value })} placeholder="Es. Piero sente una mosca ronzare..." maxLength={180} required />
-                : <input value={action.detail} onChange={e => updateAction(index, { detail: e.target.value })} placeholder="Scrivi il nome del fastidio attivo" maxLength={180} required />}
-              {action.kind === "remove" && <small>La rimozione sarà disponibile solo se il fastidio risulta ancora attivo al momento della conferma.</small>}
+              <label>{action.kind === "add" ? "Scegli dal catalogo dei 40 fastidi" : "Fastidio attivo da rimuovere"}</label>
+              {action.kind === "add" ? (
+                <select value={action.detail} onChange={e => updateAction(index, { detail: e.target.value })} required>
+                  <option value="">Seleziona un fastidio…</option>
+                  {ANNOYANCES.map((annoyance, i) => <option value={annoyance} key={annoyance}>{i + 1}. {annoyance}</option>)}
+                </select>
+              ) : (
+                <select value="" disabled>
+                  <option value="">Elenco fastidi attivi non ancora collegato</option>
+                </select>
+              )}
+              {action.kind === "remove" && <small>La rimozione sarà attivata quando il sito mostrerà i fastidi effettivamente attivi. Non sarà possibile rimuovere un fastidio già rimosso.</small>}
             </div>
           </div>)}
         </> : <>
@@ -68,7 +118,7 @@ export default function ActionBuilder() {
           <input value={identity} onChange={e => setIdentity(e.target.value)} placeholder="Nome e ruolo / azienda" required />
           <label className="consent-line"><input type="checkbox" checked={authorization} onChange={e => setAuthorization(e.target.checked)} /> Dichiaro di avere i diritti e le autorizzazioni necessarie per tutti i soggetti, marchi e materiali indicati. Accetto la verifica manuale prima dell'eventuale pubblicazione.</label>
         </>}
-        <div className="order-bottom"><div><small>Totale previsto</small><strong>{price}</strong></div><button className="btn btn-dark" type="submit" disabled={!ready}>Prepara {mode === "burst" ? "la raffica" : mode === "custom" ? "la proposta" : "la mossa"} →</button></div>
+        <div className="order-bottom"><div><small>Totale previsto</small><strong>{price}</strong></div><button className="btn btn-dark" type="submit" disabled={!ready || (mode !== "custom" && actions.some(a => a.kind === "remove"))}>Prepara {mode === "burst" ? "la raffica" : mode === "custom" ? "la proposta" : "la mossa"} →</button></div>
         {notice && <p className="order-notice" role="status">{notice}</p>}
       </form>
     </div>
