@@ -25,7 +25,19 @@ export default function Home() {
         <div className="section-head"><div><div className="eyebrow">Le regole del gioco</div><h2>Oggi decidete. Domani si vede.</h2><p className="sub">La giornata si chiude a mezzanotte (ora italiana). Il risultato guida il video del giorno dopo.</p></div></div>
         <div className="how"><div className="step"><b>01</b><h3>Fai la tua mossa</h3><p>Aggiungi un fastidio oppure paga per rimuoverne uno attivo. Anche gli altri stanno giocando.</p></div><div className="step"><b>02</b><h3>Scocca mezzanotte</h3><p>Gli acquisti della giornata vengono chiusi e registrati. Da quel momento il risultato non cambia.</p></div><div className="step"><b>03</b><h3>Arriva il nuovo Piero</h3><p>Il creatore prepara e carica manualmente il video che racconta il nuovo stato di Piero.</p></div></div>
       </section>
-      <section className="section"><div className="notice"><strong>Le idee fuori dal comune sono benvenute.</strong><br/>Per i fastidi personalizzati, tutte le proposte vengono valutate prima di essere inserite. Persone reali e marchi possono comparire solo su richiesta della persona interessata, del titolare o di un rappresentante autorizzato, con i consensi e i diritti necessari. Sono possibili anche inserimenti pubblicitari, sempre dichiarati in modo trasparente. Ogni proposta viene verificata e approvata manualmente. Se approvata, resta nel video per almeno 3 giorni.</div></section>
+      <section className="section" id="persone-e-brand">
+        <div className="section-head"><div><div className="eyebrow">Persone, brand e collaborazioni</div><h2>Vuoi entrare nel mondo di Piero?</h2><p className="sub">Puoi farlo anche con una proposta personalizzata o una collaborazione pubblicitaria.</p></div></div>
+        <div className="notice">
+          <strong>Persone reali</strong><br/>
+          Possiamo inserire una persona nel video quando è lei stessa a richiederlo oppure quando la proposta arriva da qualcuno che dispone della sua autorizzazione e del consenso necessario. Non accettiamo inserimenti non autorizzati di terze persone.
+          <br/><br/>
+          <strong>Marchi e aziende</strong><br/>
+          Possiamo inserire loghi, prodotti e nomi di brand quando la richiesta arriva dal titolare del marchio o da un suo rappresentante autorizzato, con i relativi diritti e permessi. Sono benvenute anche proposte di brand placement e collaborazioni pubblicitarie.
+          <br/><br/>
+          <strong>Ogni proposta viene verificata</strong><br/>
+          Il pagamento non sostituisce autorizzazioni, liberatorie o diritti d'uso. Prima dell'inserimento controlliamo la proposta e la documentazione necessaria. I contenuti promozionali saranno riconoscibili come pubblicità. Se approvata, una proposta personalizzata resta nel video per almeno 3 giorni.
+        </div>
+      </section>
       <footer><a className="brand" href="#">PIE<span>RO.</span></a><span>Lasciatelo bere il caffè. O forse no.</span><span>© {new Date().getFullYear()} Piero</span></footer>
     </div>
   </main>;
